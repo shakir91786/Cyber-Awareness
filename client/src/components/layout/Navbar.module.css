@@ -1,0 +1,66 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(5, 15, 10, 0.96);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-family: var(--font-head);
+  font-size: 0.9rem; color: var(--green);
+  letter-spacing: 2px; cursor: pointer;
+  display: flex; align-items: center; gap: 0.5rem;
+  white-space: nowrap;
+}
+.brandIcon { color: var(--green2); font-size: 0.85rem; }
+
+.links {
+  display: flex; align-items: center; gap: 0.25rem;
+  flex: 1; margin: 0 0.5rem;
+}
+.link {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  letter-spacing: 1px; color: var(--text3);
+  padding: 0.35rem 0.75rem; border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+}
+.link:hover { color: var(--text); border-color: var(--border2); }
+.link.active { color: var(--green); border-color: var(--green3); background: rgba(0,255,136,0.05); }
+
+.right {
+  display: flex; align-items: center; gap: 0.75rem; margin-left: auto;
+}
+.userInfo {
+  display: flex; align-items: center; gap: 0.5rem;
+  cursor: pointer; padding: 0.3rem 0.6rem;
+  border-radius: 6px; border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.userInfo:hover { border-color: var(--border2); }
+.username { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text2); }
+.score    { font-family: var(--font-mono); font-size: 0.75rem; color: var(--amber); }
+.tierBadge {
+  font-family: var(--font-mono); font-size: 0.62rem;
+  background: rgba(0,255,136,0.08); color: var(--green2);
+  border: 1px solid var(--green4); padding: 0.1rem 0.4rem; border-radius: 3px;
+}
+
+.menuToggle {
+  display: none; background: transparent; border: none;
+  color: var(--text2); font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(5,15,10,0.98); flex-direction: column;
+    padding: 1rem; border-bottom: 1px solid var(--border); gap: 0.5rem;
+  }
+  .links.open { display: flex; }
+  .link { padding: 0.6rem 1rem; }
+  .menuToggle { display: block; }
+  .username, .tierBadge { display: none; }
+}
